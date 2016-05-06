@@ -1,5 +1,4 @@
 ******
->A web framework based on Python
-
->Jolla
+__A web framework based on Python__
+__`Jolla`__
 ******

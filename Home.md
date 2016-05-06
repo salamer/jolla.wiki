@@ -19,7 +19,7 @@ Welcome to the jolla wiki!
 
 `Jolla`也拥有以下独特的特性
 
-* 自己的精简好用的路有系统
+* 自己的精简好用的路由系统
 * 简单快速的json response
 * 简单而且简短的项目结构
 * 自己的错误处理方式

@@ -4,19 +4,19 @@
 
 然后写上：
 
-        from jolla import WebApp,jolla_server,render
+    from jolla import WebApp,jolla_server,render
 
-        def index(request):
-            return render('index.html')
+    def index(request):
+        return render('index.html')
 
-        class app(WebApp):
-            urls=[
-                (r'/',index)
-            ]
+    class app(WebApp):
+        urls=[
+            (r'/',index)
+        ]
 
-        if __name__=="__main__":
-            server=jolla_server(app)
-            server.run_server()
+    if __name__=="__main__":
+        server=jolla_server(app)
+        server.run_server()
 
 然后呢，在同目录下，创建` templates`文件夹，并增加一个`index.html`，项目路径基本是这样的：
 
@@ -246,3 +246,83 @@ Out[5]: u'{\n"data": {\n"qqq": "www", \n"name": "Jolla"\n}, \n"method": "POST"\n
 
 可以看到，你传的值是在 `request['data']`里面，以字典形式存在的。
 
+******
+
+然后我们来看看细节，那么request里面到底都包括什么呢？
+
+我们修改 `app.py`
+
+```
+
+from jolla import WebApp, jolla_server, render, render_json
+
+
+def index(request):
+    return render('index.html')
+
+
+def status(request):
+    aljun = {'name': 'aljun', 'education': {
+        'college': 'BUCT', 'subject': 'Chemistry'}, 'age': '20'}
+    return render_json(aljun)
+
+
+def user(request):
+    user = request['id']
+    return render_json({'user': user})
+
+
+def post(request):
+    if request['method'] == 'GET':
+        return render_json({'method': 'GET', 'data': request['data']})
+    if request['method'] == 'POST':
+        return render_json({'method': 'POST', 'data': request['data']})
+
+def detail(request):
+    return render_json({'request':request})
+
+
+class app(WebApp):
+    urls = [
+        (r'/', index),
+        (r'/status', status),
+        (r'/user/<id>', user),
+        (r'/post', post),
+        (r'/detail',detail)
+    ]
+
+if __name__ == "__main__":
+    server = jolla_server(app)
+    server.run_server()
+
+```
+
+然后，我们执行： `http http://127.0.0.1:8000/detail` 在终端，就可以看到：
+
+```
+
+HTTP/1.1 200 OK
+Content-Length: 289
+Content-Type: application/json
+Date: Fri, 06 May 2016 12:45:45 GMT
+Server: Jolla/1.0
+
+{
+    "request": {
+        "content_length": null, 
+        "content_type": null, 
+        "cookies": null, 
+        "data": {}, 
+        "http_accept_encoding": null, 
+        "http_connect": "keep-alive", 
+        "http_port": "127.0.0.1:8000", 
+        "http_protocol": "HTTP/1.1", 
+        "method": "GET", 
+        "query_string": {}, 
+        "user_agent": "HTTPie/0.9.3"
+    }
+}
+
+```
+
+即，`request`其实是包括了很多的环境变量，方便我们使用。而且是`Jolla`考虑到有些粗心的人的存在（如我），你即使不添加 `request`在你的函数里面，都是可以的。

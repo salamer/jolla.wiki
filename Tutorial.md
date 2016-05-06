@@ -72,6 +72,7 @@ Server: Jolla/1.0
 最简单的程序就出来了。
 
 ******
+##JSON返回
 
 但那只是最简单的render出一个网页
 
@@ -125,6 +126,7 @@ Server: Jolla/1.0
 
 ```
 ******
+##路由系统
 
 可以看到，我们之前的路由都写死了，怪难受的，我们试着这样写 ` r/user/<id> `，这样我们就能获得诸如 `/user/1` 或是 `/user/aljun`这样的路由了，而它们都在 `request`参数里面，根据你写的 `<` 和 `>`中间的字符串，`Jolla`会加入在`request`里，你可以通过 `request['id']` 得到这个值。
 
@@ -181,7 +183,7 @@ Server: Jolla/1.0
 这样我们的路有自由性就很强了哈＝ ＝＋
 
 ******
-
+##HTTP动词
 
 可是HTTP有很多动词呀，而且还要传值的，比如有人输入表单登陆什么的，`Jolla`也是很好的支持，这些参数都被加在了 `request`参数里面，我们可以这么写：
 
@@ -247,6 +249,7 @@ Out[5]: u'{\n"data": {\n"qqq": "www", \n"name": "Jolla"\n}, \n"method": "POST"\n
 可以看到，你传的值是在 `request['data']`里面，以字典形式存在的。
 
 ******
+##Request参数
 
 然后我们来看看细节，那么request里面到底都包括什么呢？
 
@@ -328,6 +331,7 @@ Server: Jolla/1.0
 即，`request`其实是包括了很多的环境变量，方便我们使用。而且是`Jolla`考虑到有些粗心的人的存在（如我），你即使不添加 `request`在你的函数里面，都是可以的。
 
 ******
+##增加Header
 
 我们都知道，header的用处很多，所以我们想改改，其实`Jolla`提供了增加的办法：
 
@@ -411,6 +415,7 @@ X-Powered-By: PHP 5.4.28
 可以看到，被我们加上去了。
 
 ******
+##Session
 
 这时候，我们希望有个对话能持久化我们数据，我们就需要用到`session`了，这里我还是推荐使用诸如`redis`这种来当你的session，不过`Jolla`有自带的 `session` ，这里就不给例子了，它包括 `empty`,`session_count`,`add_value`,`check_value`,`del_value`,`get_value`这几个api可以调用。
 

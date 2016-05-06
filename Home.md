@@ -1,28 +1,32 @@
 Welcome to the jolla wiki!
 
-`Jolla` is a simple and fast API server written in Python 2.7.
 
-`Jolla` is based on `gevent's pywsgi`. because gevent is based on a high performance lib , `libev`, which is written in C language.
 
-here is what gevent got(from gevent documentation):
+`Jolla` 是一个写于Python2.7的高速API server
 
-* Fast event loop based on libev (epoll on Linux, kqueue on FreeBSD).
-* Lightweight execution units based on greenlet.
-* API that re-uses concepts from the Python standard library (for example there are gevent.event.Events and gevent.queue.Queues).
+`Jolla` 基于gevent的pywsgi，而gevent基于一个用C写的库 `libev`，在`monkey.patch`后能有非常良好的并发效率，很适合作并发服务器
+
+这里是gevent所有的特性（来自gevent的文档）：
+
+* 基于libev的高速的event loop(epoll on Linux,kqueue on freeBSD)
+* 轻量执行的 `greenlet`
+* 还能更好的使用Python标准库的API（被gevent猴子补丁后）
 * Cooperative sockets with SSL support.
 * DNS queries performed through threadpool or c-ares.
 * Monkey patching utility to get 3rd party modules to become cooperative.
 
-and all above is included in `Jolla`.
-Jolla also got something special:
+以上这些特性，都被 `Jolla` 继承了
 
-* Its own simple route rule.
-* Easy and fast json response.
-* Easy and short program structure for you to develop your project.
-* Its easy error handler.
+`Jolla`也拥有以下独特的特性
 
-When I wrote Jolla,what I want to do is a high performance API server for you to simply obey its short rule,and get your calculation result fast be sent to browser or mobile for your service.so I made Jolla as simple as possible.
+* 自己的精简好用的路有系统
+* 简单快速的json response
+* 简单而且简短的项目结构
+* 自己的错误处理方式
 
-Hope you guys like it.
+当我在写`Jolla`时，想写的是一个高性能的 API server，它能让使用者以简短而简短的规则去完成server 的工作，能让他们把她们的计算过程也好运算也好，快速的发到浏览器或移动端，所以我把 `Jolla`写的尽可能简单。
 
+
+
+希望你们喜欢，喜欢的话可以点个star哦＝ ＝＋
 

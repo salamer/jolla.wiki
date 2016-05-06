@@ -28,5 +28,8 @@ Welcome to the jolla wiki!
 
 
 
-希望你们喜欢，喜欢的话可以点个star哦＝ ＝＋
+#Tutorial
 
+相关教程在[这里在这里](https://github.com/salamer/jolla/wiki/Tutorial)
+
+希望你们喜欢，喜欢的话可以点个star哦＝ ＝＋

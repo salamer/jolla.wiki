@@ -326,3 +326,92 @@ Server: Jolla/1.0
 ```
 
 即，`request`其实是包括了很多的环境变量，方便我们使用。而且是`Jolla`考虑到有些粗心的人的存在（如我），你即使不添加 `request`在你的函数里面，都是可以的。
+
+******
+
+我们都知道，header的用处很多，所以我们想改改，其实`Jolla`提供了增加的办法：
+
+我们再改改我们的`app.py`:
+
+```
+
+from jolla import WebApp, jolla_server, render, render_json
+
+
+def index(request):
+    return render('index.html')
+
+
+def status(request):
+    aljun = {'name': 'aljun', 'education': {
+        'college': 'BUCT', 'subject': 'Chemistry'}, 'age': '20'}
+    return render_json(aljun)
+
+
+def user(request):
+    user = request['id']
+    return render_json({'user': user})
+
+
+def post(request):
+    if request['method'] == 'GET':
+        return render_json({'method': 'GET', 'data': request['data']})
+    if request['method'] == 'POST':
+        return render_json({'method': 'POST', 'data': request['data']})
+
+def detail(request):
+    return render_json({'request':request})
+
+def header(request):
+    return render('index.html',extra_header=[('Vary','Accept-Encoding'),('X-Powered-By','PHP 5.4.28')])
+
+
+class app(WebApp):
+    urls = [
+        (r'/', index),
+        (r'/status', status),
+        (r'/user/<id>', user),
+        (r'/post', post),
+        (r'/detail',detail),
+        (r'/header',header)
+    ]
+
+if __name__ == "__main__":
+    server = jolla_server(app)
+    server.run_server()
+
+```
+
+然后我们跑 ` http http://127.0.0.1:8000/header` ，就可以看到：
+
+```
+
+HTTP/1.1 200 OK
+Content-Length: 94
+Content-Type: text/html
+Date: Fri, 06 May 2016 12:53:58 GMT
+Server: Jolla/1.0
+Vary: Accept-Encoding
+X-Powered-By: PHP 5.4.28
+
+<html>
+
+<head>
+  <title>Index</title>
+</head>
+
+<body>
+  <h1>Hello world</h1>
+</body>
+
+</html>
+
+```
+
+可以看到，被我们加上去了。
+
+******
+
+这时候，我们希望有个对话能持久化我们数据，我们就需要用到`session`了，这里我还是推荐使用诸如`redis`这种来当你的session，不过`Jolla`有自带的 `session` ，这里就不给例子了，它包括 `empty`,`session_count`,`add_value`,`check_value`,`del_value`,`get_value`这几个api可以调用。
+
+好吧，差不多就到这里，希望你们喜欢。
